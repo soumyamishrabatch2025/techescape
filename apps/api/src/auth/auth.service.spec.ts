@@ -12,7 +12,7 @@ describe("AuthService cookie policy", () => {
     ttlSeconds: 3600,
   };
 
-  function create(config: Record<string, string>) {
+  function create(config: Record<string, string | boolean>) {
     const cfg = {
       get: jest.fn((key: string, defaultValue?: unknown) =>
         key in config ? config[key] : defaultValue,
@@ -37,7 +37,7 @@ describe("AuthService cookie policy", () => {
   });
 
   it("applies COOKIE_SAMESITE=none with COOKIE_SECURE=true", () => {
-    const { auth, res } = create({ COOKIE_SECURE: "true", COOKIE_SAMESITE: "none" });
+    const { auth, res } = create({ COOKIE_SECURE: true, COOKIE_SAMESITE: "none" });
     auth.setAuthCookie(res, session);
     expect(res.cookie).toHaveBeenCalledWith(
       session.cookieName,
@@ -47,7 +47,7 @@ describe("AuthService cookie policy", () => {
   });
 
   it("mirrors sameSite and secure attributes when clearing the cookie", () => {
-    const { auth, res } = create({ COOKIE_SECURE: "true", COOKIE_SAMESITE: "none" });
+    const { auth, res } = create({ COOKIE_SECURE: true, COOKIE_SAMESITE: "none" });
     auth.clearAuthCookie(res, ADMIN_COOKIE);
     expect(res.clearCookie).toHaveBeenCalledWith(
       ADMIN_COOKIE,

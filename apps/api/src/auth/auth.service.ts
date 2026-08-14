@@ -124,7 +124,7 @@ export class AuthService {
 
   private cookiePolicy(): { secure: boolean; sameSite: "lax" | "strict" | "none" } {
     return {
-      secure: this.config.get<string>("COOKIE_SECURE") === "true",
+      secure: this.config.get<boolean>("COOKIE_SECURE", false),
       sameSite: this.config.get<"lax" | "strict" | "none">("COOKIE_SAMESITE", "lax"),
     };
   }
